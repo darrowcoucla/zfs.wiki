@@ -26,24 +26,32 @@ LUKS encrypts almost everything: the OS, swap, home directories, and anything el
 eCryptfs protects the contents of the specified home directories. This guide also recommends encrypted swap when using eCryptfs. Other operating system directories, which may contain sensitive data, logs, and/or configuration information, are not encrypted. ZFS compression is useless on the encrypted home directories. ZFS snapshots are not automatically and transparently mounted when using eCryptfs, and manually mounting them requires serious knowledge of eCryptfs administrative commands. eCryptfs sits above ZFS, so the encryption only happens once, regardless of the number of disks in the pool. The performance of eCryptfs may be lower than LUKS in single-disk scenarios.
 
 If you want encryption, LUKS is recommended.
-Step 1: Prepare The Install Environment
+# Step 1: Prepare The Install Environment
 
 1.1 Boot the Ubuntu Live CD, select Try Linux, and open a terminal (press Ctrl-Alt-T).
 
 1.2 Setup and update the repositories:
 
-$ sudo apt-add-repository universe
-$ sudo apt update
+> sudo apt-add-repository universe<br>
+> sudo apt update
 
 1.3 Optional: Start the OpenSSH server in the Live CD environment:
 
 If you have a second system, using SSH to access the target system can be convenient.
 
-$ passwd
-  There is no current password; hit enter at that prompt.
-$ sudo apt --yes install openssh-server
+> passwd
 
-Hint: You can find your IP address with ip addr show scope global | grep inet. Then, from your main machine, connect with ssh ubuntu@IP.
+There is no current password; hit enter at that prompt.
+
+> sudo apt --yes install openssh-server
+
+Hint: You can find your IP address with 
+
+> ip addr show scope global | grep inet
+
+Then, from your main machine, connect with 
+
+> ssh ubuntu@IP.
 
 1.4 Become root:
 
